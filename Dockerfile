@@ -9,9 +9,9 @@ ARG DOCKER_IMAGE_VERSION=
 
 # Define software versions.
 ARG MKVTOOLNIX_VERSION=104.0
-ARG MEDIAINFO_VERSION=26.10
-ARG MEDIAINFOLIB_VERSION=26.10
-ARG ZENLIB_VERSION=0.4.41
+ARG MEDIAINFO_VERSION=26.12
+ARG MEDIAINFOLIB_VERSION=26.12
+ARG ZENLIB_VERSION=0.4.42
 
 # Define software download URLs.
 ARG MKVTOOLNIX_URL=https://mkvtoolnix.download/sources/mkvtoolnix-${MKVTOOLNIX_VERSION}.tar.xz
@@ -47,8 +47,7 @@ COPY src/mediainfo /build
 RUN /build/build.sh "$MEDIAINFO_URL" "$MEDIAINFOLIB_URL" "$ZENLIB_URL"
 RUN xx-verify \
     /tmp/mediainfo-install/usr/bin/mediainfo-gui \
-    /tmp/mediainfo-install/usr/lib/libmediainfo.so \
-    /tmp/mediainfo-install/usr/lib/libzen.so
+    /tmp/mediainfo-install/usr/lib/libmediainfo.so
 
 # Pull base image.
 FROM jlesage/baseimage-gui:alpine-3.20-v4.15.3
@@ -65,7 +64,7 @@ RUN add-pkg \
         font-croscore \
         flac \
         libdvdread \
-        tinyxml2 \
+        brotli-libs \
         qt6-qtbase-x11 \
         libcmark \
         fmt \

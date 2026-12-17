@@ -1,6 +1,7 @@
---- a/Source/GUI/Qt/about.cpp
-+++ b/Source/GUI/Qt/about.cpp
-@@ -66,8 +66,10 @@ void About::on_donate_clicked()
+diff -ruN a/Source/GUI/Qt/about.cpp b/Source/GUI/Qt/about.cpp
+--- a/Source/GUI/Qt/about.cpp	2026-12-17 20:18:48.313347557 +0000
++++ b/Source/GUI/Qt/about.cpp	2026-12-17 20:18:48.315392994 +0000
+@@ -78,8 +78,10 @@
      QDesktopServices::openUrl(QUrl("https://MediaArea.net/MediaInfo/Donate"));
  }
  
@@ -11,10 +12,11 @@
      // copied from the VCL interface, not adapted for multi-plateform.
  }
 +#endif
---- a/Source/GUI/Qt/about.h
-+++ b/Source/GUI/Qt/about.h
-@@ -27,7 +27,9 @@ private:
-     Ui::About *ui;
+diff -ruN a/Source/GUI/Qt/about.h b/Source/GUI/Qt/about.h
+--- a/Source/GUI/Qt/about.h	2026-12-17 20:18:48.313393059 +0000
++++ b/Source/GUI/Qt/about.h	2026-12-17 20:18:48.352138793 +0000
+@@ -28,7 +28,9 @@
+     void updateLogo();
  
  private slots:
 +#if 0 // Check update disabled.
@@ -23,9 +25,10 @@
      void on_donate_clicked();
      void on_mail_clicked();
      void on_website_clicked();
---- a/Source/GUI/Qt/about.ui
-+++ b/Source/GUI/Qt/about.ui
-@@ -126,6 +126,7 @@ Sound-only formats (AC3, DTS, AAC, AU, AIFF...)</string>
+diff -ruN a/Source/GUI/Qt/about.ui b/Source/GUI/Qt/about.ui
+--- a/Source/GUI/Qt/about.ui	2026-12-17 20:18:48.313424522 +0000
++++ b/Source/GUI/Qt/about.ui	2026-12-17 20:18:48.315439221 +0000
+@@ -141,6 +141,7 @@
           </property>
          </widget>
         </item>
@@ -33,7 +36,7 @@
         <item>
          <widget class="QPushButton" name="checkversion">
           <property name="text">
-@@ -133,6 +134,7 @@ Sound-only formats (AC3, DTS, AAC, AU, AIFF...)</string>
+@@ -148,6 +149,7 @@
           </property>
          </widget>
         </item>

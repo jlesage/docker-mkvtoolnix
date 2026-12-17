@@ -1,6 +1,7 @@
---- a/Project/QMake/GUI/MediaInfoQt.pro
-+++ b/Project/QMake/GUI/MediaInfoQt.pro
-@@ -10,7 +10,7 @@ win32 {
+diff -ruN a/Project/QMake/GUI/MediaInfoQt.pro b/Project/QMake/GUI/MediaInfoQt.pro
+--- a/Project/QMake/GUI/MediaInfoQt.pro	2026-12-17 20:18:27.932384823 +0000
++++ b/Project/QMake/GUI/MediaInfoQt.pro	2026-12-17 20:18:27.970291451 +0000
+@@ -10,7 +10,7 @@
      qtHaveModule(webenginewidgets) {
          QT += webenginewidgets
      } else {
@@ -9,8 +10,62 @@
      }
  }
  
---- a/Source/GUI/Qt/htmlwidget.h	2025-07-29 15:00:06.405946470 -0400
-+++ b/Source/GUI/Qt/htmlwidget.h	2025-07-29 15:01:05.127698591 -0400
+diff -ruN a/Source/GUI/Qt/htmlwidget.cpp b/Source/GUI/Qt/htmlwidget.cpp
+--- a/Source/GUI/Qt/htmlwidget.cpp	2026-12-17 20:18:27.934645758 +0000
++++ b/Source/GUI/Qt/htmlwidget.cpp	2026-12-17 20:18:27.970595212 +0000
+@@ -13,7 +13,9 @@
+ #include <QDir>
+ #include <QStyleHints>
+ #include <QVBoxLayout>
+-#ifndef EDGE_WEBVIEW2_YES
++#ifdef QT_TEXT_BROWSER_YES
++#include <QDesktopServices>
++#elif !defined(EDGE_WEBVIEW2_YES)
+ #include <QDesktopServices>
+ #include <QWebEnginePage>
+ #endif
+@@ -25,7 +27,7 @@
+ 
+ using namespace ZenLib;
+ 
+-#ifndef EDGE_WEBVIEW2_YES
++#if !defined(EDGE_WEBVIEW2_YES) && !defined(QT_TEXT_BROWSER_YES)
+ namespace {
+ // Open the web links of the report in the default browser
+ class ReportPage : public QWebEnginePage {
+@@ -75,7 +77,10 @@
+         this->setLayout(layout);
+     }
+ 
+-#ifndef EDGE_WEBVIEW2_YES
++#ifdef QT_TEXT_BROWSER_YES
++    // Qt WebEngine is not packaged for this image. Open http(s) links externally.
++    webView->setOpenExternalLinks(true);
++#elif !defined(EDGE_WEBVIEW2_YES)
+     webView->setPage(new ReportPage(webView));
+ #endif
+ 
+@@ -124,6 +129,9 @@
+     else
+         HTML = wstring2QString(C->Inform_Get());
+ 
++#ifdef QT_TEXT_BROWSER_YES
++    webView->setHtml(HTML);
++#else
+     if (HTML.toUtf8().size() < 0.5e6)
+         webView->setHtml(HTML);
+     else {
+@@ -133,6 +141,7 @@
+         tempFile.write(HTML.toUtf8());
+         webView->load(QUrl::fromLocalFile(tempFile.fileName()));
+     }
++#endif
+ }
+ 
+ void HTMLViewWidget::changeFilePos(int newFilePos) {
+diff -ruN a/Source/GUI/Qt/htmlwidget.h b/Source/GUI/Qt/htmlwidget.h
+--- a/Source/GUI/Qt/htmlwidget.h	2026-12-17 20:18:27.934601075 +0000
++++ b/Source/GUI/Qt/htmlwidget.h	2026-12-17 20:18:27.970441367 +0000
 @@ -18,6 +18,9 @@
  #ifdef EDGE_WEBVIEW2_YES
  #include "edgewebview2widget.h"
@@ -21,23 +76,3 @@
  #else
  #include <QWebEngineView>
  #define WebViewWidget QWebEngineView
---- a/Source/GUI/Qt/htmlwidget.cpp	2025-07-29 15:00:11.036039682 -0400
-+++ b/Source/GUI/Qt/htmlwidget.cpp	2025-07-29 15:06:48.535271993 -0400
-@@ -91,6 +91,9 @@
-     else
-         HTML = wstring2QString(C->Inform_Get());
- 
-+#ifdef QT_TEXT_BROWSER_YES
-+    webView->setHtml(HTML);
-+#else
-     if (HTML.toUtf8().size() < 0.5e6)
-         webView->setHtml(HTML);
-     else {
-@@ -100,6 +103,7 @@
-         tempFile.write(HTML.toUtf8());
-         webView->load(QUrl::fromLocalFile(tempFile.fileName()));
-     }
-+#endif
- }
- 
- void HTMLViewWidget::changeFilePos(int newFilePos) {

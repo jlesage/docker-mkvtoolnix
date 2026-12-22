@@ -50,7 +50,7 @@ RUN xx-verify \
     /tmp/mediainfo-install/usr/lib/libmediainfo.so
 
 # Pull base image.
-FROM jlesage/baseimage-gui:alpine-3.20-v4.15.3
+FROM jlesage/baseimage-gui:alpine-3.20-v4.15.4
 
 ARG MKVTOOLNIX_VERSION
 ARG DOCKER_IMAGE_VERSION
